@@ -19,4 +19,9 @@ class Employee extends Model
         'profile_image',
         'status',
     ];
+
+    public function department()
+    {
+        return $this->belongsTo(Department::class);
+    }
 }

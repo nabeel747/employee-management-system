@@ -11,4 +11,9 @@ class Department extends Model
         'description',
         'status',
     ];
+
+    public function employees()
+{
+    return $this->hasMany(Employee::class);
+}
 }
