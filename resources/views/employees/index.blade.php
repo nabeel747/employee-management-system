@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('title', 'Employees')
@@ -8,95 +9,69 @@
 
     <p>Manage your company employees here.</p>
 
-{{-- Button Excercise --}}
+    {{-- Success Message --}}
+    @if(session('success'))
+        <x-alert type="success">
+            {{ session('success') }}
+        </x-alert>
+    @endif
 
-    <x-button variant="primary" id="add-employee">
-        <strong>+Add Employee</strong>
-    </x-button>
+    {{-- Error Message --}}
+    @if(session('error'))
+        <x-alert type="danger">
+            {{ session('error') }}
+        </x-alert>
+    @endif
 
-    <x-button variant="success" class="large-button">
-        Save Employee
-    </x-button>
+    {{-- Employee Table --}}
+    <h2>All Employees</h2>
 
-    <x-button variant="danger" disabled>
-        Delete Employee
-    </x-button>
-
-    <x-button variant="success" type="submit">
-        Submit Form
-    </x-button>
-
-    <x-button variant="primary" title="View Data">
-        View Employee
-    </x-button>
-
-    {{-- New card component practice --}}
-    <x-card>
-
-        <x-slot:title>
-            Employee Information
-        </x-slot:title>
-
-        <x-slot:header>
-            <x-button variant="primary">
-                View All
-            </x-button>
-        </x-slot:header>
-
-        <h2>Ali Ahmed</h2>
-        <p>Email: ali@example.com</p>
-        <p>Designation: PHP Developer</p>
-
-        <x-slot:footer>
-            Employee registered successfully.
-        </x-slot:footer>
-
-    </x-card>
-
-    {{-- Your previous employee table --}}
-    
-         <table border="1" cellpadding="10">
+    <table border="1" cellpadding="10" cellspacing="0">
 
         <thead>
             <tr>
+                <th>Employee Code</th>
                 <th>Name</th>
                 <th>Email</th>
                 <th>Department</th>
                 <th>Designation</th>
+                <th>Status</th>
             </tr>
         </thead>
 
         <tbody>
 
-            @foreach($employees as $employee)
+            @forelse($employees as $employee)
 
                 <tr>
-                    <td>{{ $employee['name'] }}</td>
-                    <td>{{ $employee['email'] }}</td>
-                    <td>{{ $employee['department'] }}</td>
-                    <td>{{ $employee['designation'] }}</td>
+                    <td>{{ $employee->employee_code }}</td>
+
+                    <td>
+                        {{ $employee->first_name }}
+                        {{ $employee->last_name }}
+                    </td>
+
+                    <td>{{ $employee->email }}</td>
+
+                    <td>
+                        {{ $employee->department?->name ?? 'No department' }}
+                    </td>
+
+                    <td>{{ $employee->designation }}</td>
+
+                    <td>{{ $employee->status }}</td>
                 </tr>
 
-            @endforeach
+            @empty
+
+                <tr>
+                    <td colspan="6">No employees found.</td>
+                </tr>
+
+            @endforelse
 
         </tbody>
 
     </table>
-    @if(session('success'))
-
-    <x-alert type="success">
-        {{ session('success') }}
-    </x-alert>
-
-@endif
-
-
-@if(session('error'))
-
-    <x-alert type="danger">
-        {{ session('error') }}
-    </x-alert>
-
-@endif
 
 @endsection
