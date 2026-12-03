@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use App\Models\Employee;
 use App\Models\Department;
@@ -39,5 +38,6 @@ class EmployeeSeeder extends Seeder
                 'status' => 'active',
             ]
         );
+         Employee::factory()->count(5)->create();
     }
 }
