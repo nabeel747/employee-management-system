@@ -36,6 +36,7 @@
                 <th>Department</th>
                 <th>Designation</th>
                 <th>Status</th>
+                <th>Actions</th>
             </tr>
         </thead>
 
@@ -60,7 +61,33 @@
                     <td>{{ $employee->designation }}</td>
 
                     <td>{{ $employee->status }}</td>
+                    <td>
+    {{-- Edit Button --}}
+    <a href="{{ route('employees.edit', $employee->id) }}"
+       class="btn btn-primary">
+        Edit
+    </a>
+
+    {{-- Delete Form --}}
+    <form
+        action="{{ route('employees.destroy', $employee->id) }}"
+        method="POST"
+        style="display: inline;"
+        onsubmit="return confirm('Are you sure you want to delete this employee?')"
+    >
+
+        @csrf
+
+        @method('DELETE')
+
+        <button type="submit" class="btn btn-danger">
+            Delete
+        </button>
+
+    </form>
+</td>
                 </tr>
+                
 
             @empty
 
