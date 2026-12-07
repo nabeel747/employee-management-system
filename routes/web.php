@@ -3,10 +3,10 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\DepartmentController;
+use App\Http\Controllers\DashboardController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/dashboard',[DashboardController::class,'index'])
+    ->name('dashboard');
 
 Route::get('/about', function () {
     return 'Welcome to Employee Management System';
