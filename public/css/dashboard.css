@@ -1,0 +1,566 @@
+
+/* ==========================================
+   1. DASHBOARD HEADING
+========================================== */
+
+.dashboard-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.dashboard-heading h1 {
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.dashboard-heading p {
+    margin: 0;
+    font-size: 12px;
+}
+
+.dashboard-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 15px;
+    border-radius: 6px;
+    background: #2463EB;
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   2. STATISTICS CARDS
+========================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.stat-card {
+    padding: 17px;
+    border: 1px solid #E8ECF2;
+    border-radius: 8px;
+    background: white;
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.stat-icon {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    font-size: 17px;
+}
+
+.icon-blue {
+    background: #EFF6FF;
+    color: #2563EB;
+}
+
+.icon-green {
+    background: #ECFDF5;
+    color: #059669;
+}
+
+.icon-red {
+    background: #FEF2F2;
+    color: #DC2626;
+}
+
+.icon-purple {
+    background: #F5F3FF;
+    color: #7C3AED;
+}
+
+.stat-label {
+    color: #718096;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.stat-number {
+    display: block;
+    margin-top: 5px;
+    color: #172033;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+}
+
+.stat-description {
+    margin-top: 9px;
+    color: #94A3B8;
+    font-size: 10px;
+}
+
+
+/* ==========================================
+   3. DASHBOARD PANELS
+========================================== */
+
+.dashboard-panels {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.dashboard-panel {
+    padding: 19px;
+    border: 1px solid #E8ECF2;
+    border-radius: 8px;
+    background: white;
+    min-width: 0;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.panel-heading h2 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.panel-subtitle {
+    display: block;
+    margin-top: 4px;
+    color: #94A3B8;
+    font-size: 10px;
+}
+
+
+/* ==========================================
+   4. EMPLOYEE STATUS CHART
+========================================== */
+
+.status-chart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    padding: 12px 0;
+}
+
+.status-donut {
+    width: 145px;
+    height: 145px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    position: relative;
+}
+
+.donut-center {
+    width: 103px;
+    height: 103px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.donut-center strong {
+    font-size: 23px;
+    color: #172033;
+}
+
+.donut-center span {
+    color: #94A3B8;
+    font-size: 10px;
+}
+
+.status-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 11px;
+    color: #64748B;
+}
+
+.legend-dot {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.legend-value {
+    display: block;
+    margin-top: 4px;
+    color: #172033;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+
+/* ==========================================
+   5. DEPARTMENT DISTRIBUTION
+========================================== */
+
+.department-list {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.department-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 7px;
+    font-size: 11px;
+}
+
+.department-name {
+    color: #475569;
+    font-weight: 600;
+}
+
+.department-count {
+    color: #64748B;
+}
+
+.progress-track {
+    width: 100%;
+    height: 7px;
+    background: #F1F5F9;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #2563EB;
+    border-radius: 10px;
+}
+
+
+/* ==========================================
+   6. RECENT EMPLOYEES
+========================================== */
+
+.recent-section {
+    padding: 19px;
+    border: 1px solid #E8ECF2;
+    border-radius: 8px;
+    background: white;
+}
+
+.recent-section table {
+    margin-top: 10px;
+}
+
+.recent-section th {
+    font-size: 9px;
+}
+
+.recent-section th,
+.recent-section td {
+    padding: 13px 10px;
+}
+
+.employee-name {
+    color: #172033;
+    font-weight: 600;
+}
+
+.employee-email {
+    display: block;
+    margin-top: 3px;
+    color: #94A3B8;
+    font-size: 10px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.status-active {
+    background: #DCFCE7;
+    color: #15803D;
+}
+
+.status-inactive {
+    background: #FEE2E2;
+    color: #DC2626;
+}
+
+.view-all {
+    color: #2563EB;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.dashboard-empty {
+    padding: 25px 10px;
+    text-align: center;
+    color: #94A3B8;
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   7. RESPONSIVE DASHBOARD
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+
+    .dashboard-panels {
+        grid-template-columns: 1fr;
+    }
+
+    .status-chart {
+        gap: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+    }
+
+    .stat-card {
+        padding: 12px;
+    }
+
+    .stat-number {
+        font-size: 21px;
+    }
+
+    .status-chart {
+        flex-direction: column;
+    }
+
+    .dashboard-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
+/* =====================================
+   DASHBOARD DARK MODE
+===================================== */
+
+/* Dashboard Heading */
+html.dark-mode .dashboard-heading h1 {
+    color: #F8FAFC;
+}
+
+html.dark-mode .dashboard-heading p {
+    color: #94A3B8;
+}
+
+/* Add Employee Button */
+html.dark-mode .dashboard-action {
+    background: #3B82F6;
+    color: #FFFFFF;
+}
+
+html.dark-mode .dashboard-action:hover {
+    background: #2563EB;
+}
+
+/* Statistics Cards */
+html.dark-mode .stat-card {
+    background: #1E293B;
+    border: 1px solid #334155;
+    box-shadow: none;
+}
+
+html.dark-mode .stat-label {
+    color: #94A3B8;
+}
+
+html.dark-mode .stat-number {
+    color: #F8FAFC;
+}
+
+html.dark-mode .stat-description {
+    color: #94A3B8;
+}
+
+/* Statistic Icons */
+html.dark-mode .icon-blue {
+    background: #1E3A8A;
+    color: #93C5FD;
+}
+
+html.dark-mode .icon-green {
+    background: #14532D;
+    color: #86EFAC;
+}
+
+html.dark-mode .icon-red {
+    background: #7F1D1D;
+    color: #FCA5A5;
+}
+
+html.dark-mode .icon-purple {
+    background: #581C87;
+    color: #D8B4FE;
+}
+
+/* Dashboard Panels */
+html.dark-mode .dashboard-panel,
+html.dark-mode .recent-section {
+    background: #1E293B;
+    border: 1px solid #334155;
+    box-shadow: none;
+}
+
+/* Panel Headings */
+html.dark-mode .panel-heading h2 {
+    color: #F8FAFC;
+}
+
+html.dark-mode .panel-subtitle {
+    color: #94A3B8;
+}
+
+html.dark-mode .view-all {
+    color: #60A5FA;
+}
+
+html.dark-mode .view-all:hover {
+    color: #93C5FD;
+}
+
+/* Employee Status Donut */
+html.dark-mode .donut-center {
+    background: #1E293B;
+}
+
+html.dark-mode .donut-center strong {
+    color: #F8FAFC;
+}
+
+html.dark-mode .donut-center span {
+    color: #94A3B8;
+}
+
+/* Status Legend */
+html.dark-mode .status-legend {
+    color: #E2E8F0;
+}
+
+html.dark-mode .legend-item {
+    color: #CBD5E1;
+}
+
+html.dark-mode .legend-value {
+    color: #F8FAFC;
+}
+
+/* Department Distribution */
+html.dark-mode .department-name {
+    color: #E2E8F0;
+}
+
+html.dark-mode .department-count {
+    color: #94A3B8;
+}
+
+html.dark-mode .progress-track {
+    background: #334155;
+}
+
+html.dark-mode .progress-fill {
+    background: #3B82F6;
+}
+
+/* Recent Employees Table */
+html.dark-mode .table-wrapper {
+    background: transparent;
+}
+
+html.dark-mode .table-wrapper table {
+    background: #1E293B;
+}
+
+html.dark-mode .table-wrapper thead {
+    background: #273449;
+}
+
+html.dark-mode .table-wrapper th {
+    color: #CBD5E1;
+    border-color: #334155;
+}
+
+html.dark-mode .table-wrapper td {
+    color: #E2E8F0;
+    border-color: #334155;
+}
+
+html.dark-mode .table-wrapper tbody tr {
+    background: #1E293B;
+}
+
+html.dark-mode .table-wrapper tbody tr:hover {
+    background: #273449;
+}
+
+html.dark-mode .employee-name {
+    color: #F8FAFC;
+}
+
+html.dark-mode .employee-email {
+    color: #94A3B8;
+}
+
+/* Status Badges */
+html.dark-mode .status-active {
+    background: #14532D;
+    color: #86EFAC;
+}
+
+html.dark-mode .status-inactive {
+    background: #7F1D1D;
+    color: #FCA5A5;
+}
+
