@@ -1449,3 +1449,439 @@ html.dark-mode table tbody td:nth-child(2) a:hover {
     text-decoration: underline;
 }
 
+
+/* Department Table Actions */
+.department-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.department-actions form {
+    margin: 0;
+}
+
+.department-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 65px;
+    height: 34px;
+    padding: 0 12px;
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   DEPARTMENT FORM CARD
+========================================== */
+
+.form-card {
+    max-width: 900px;
+    padding: 28px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.form-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.form-card .form-group {
+    width: 100%;
+}
+
+.form-card textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.form-card .page-actions {
+    justify-content: flex-end;
+    margin-top: 5px;
+}
+
+/* Dark Mode */
+
+html.dark-mode .form-card {
+    background: #1E293B;
+    border-color: #334155;
+    box-shadow: none;
+}
+
+html.dark-mode .form-card .form-group label {
+    color: #E2E8F0;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .form-card {
+        padding: 18px;
+    }
+}
+
+
+/* ==========================================
+   GLOBAL RESPONSIVE APPLICATION LAYOUT
+========================================== */
+
+/* Tablet and smaller desktop */
+@media (max-width: 900px) {
+
+    .app-frame {
+        grid-template-columns: 200px minmax(0, 1fr);
+    }
+
+    .sidebar {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .topbar {
+        padding-left: 16px;
+        padding-right: 16px;
+        gap: 12px;
+    }
+
+    .topbar-search {
+        width: 150px;
+    }
+
+    .page-main {
+        padding: 20px 17px;
+    }
+}
+
+/* Mobile navigation and layout */
+@media (max-width: 700px) {
+
+    body {
+        padding: 0;
+        overflow-x: hidden;
+    }
+
+    .app-frame {
+        display: block;
+        width: 100%;
+        min-height: 100vh;
+        margin: 0;
+        border-radius: 0;
+        overflow: visible;
+    }
+
+    .app-main {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Slide-out sidebar */
+    .sidebar {
+        position: fixed;
+        z-index: 1001;
+        top: 0;
+        left: 0;
+        width: 260px;
+        max-width: 85vw;
+        height: 100vh;
+        height: 100dvh;
+        overflow-y: auto;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+    }
+
+    body.sidebar-open .sidebar {
+        transform: translateX(0);
+    }
+
+    /* Sidebar backdrop */
+    .sidebar-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        background: rgba(7, 24, 47, 0.6);
+    }
+
+    body.sidebar-open .sidebar-backdrop {
+        display: block;
+    }
+
+    /* Mobile header */
+    .topbar {
+        min-height: 62px;
+        height: auto;
+        padding: 10px 14px;
+        gap: 10px;
+    }
+
+    .topbar-heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        padding: 5px;
+        font-size: 22px;
+        cursor: pointer;
+    }
+
+    .welcome-message {
+        white-space: normal;
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+    .topbar-right {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex-shrink: 0;
+    }
+
+    .topbar-search {
+        display: none;
+    }
+
+    /* Keep theme and profile accessible */
+    .theme-toggle {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+    }
+
+    .user-avatar {
+        width: 30px;
+        height: 30px;
+        flex-shrink: 0;
+    }
+
+    .topbar-icon {
+        display: none;
+    }
+
+    /* Page content */
+    .page-main {
+        width: 100%;
+        padding: 18px 14px;
+    }
+
+    .page-toolbar {
+        padding: 12px 14px;
+        flex-wrap: wrap;
+    }
+
+    .toolbar-actions {
+        flex-wrap: wrap;
+    }
+
+    /* Tables scroll instead of breaking layout */
+    .table-wrapper {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table-wrapper table {
+        min-width: 650px;
+    }
+
+    /* Footer */
+    .app-footer {
+        padding: 13px 14px;
+    }
+}
+
+/* Small mobile screens */
+@media (max-width: 380px) {
+
+    .topbar {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .welcome-message {
+        font-size: 10px;
+    }
+
+    .topbar-heading {
+        gap: 5px;
+    }
+
+    .topbar-right {
+        gap: 5px;
+    }
+
+    .theme-toggle {
+        width: 30px;
+        height: 30px;
+    }
+
+    .user-avatar {
+        width: 27px;
+        height: 27px;
+    }
+
+    .page-main {
+        padding: 14px 10px;
+    }
+}
+
+/* Dark Mode - Mobile Hamburger Menu */
+html.dark-mode .menu-toggle {
+    color: #F8FAFC;
+}
+
+html.dark-mode .menu-toggle:hover {
+    color: #FFFFFF;
+}
+
+
+/* ==========================================
+   DEPARTMENT SEARCH & FILTER
+========================================== */
+
+.filter-bar {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.filter-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+}
+
+.search-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    max-width: 500px;
+    min-width: 220px;
+}
+
+.search-input-wrapper input {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    margin: 0;
+    padding: 0 13px;
+    border: 1px solid #D5DCE6;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #172033;
+    font-size: 13px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.search-input-wrapper input::placeholder {
+    color: #8A96A7;
+}
+
+.search-input-wrapper input:focus {
+    border-color: #2563EB;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+.search-input-wrapper .btn,
+.filter-form > .btn {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.filter-status {
+    width: 160px;
+    min-width: 140px;
+    height: 40px;
+    margin: 0;
+    padding: 0 32px 0 12px;
+    border: 1px solid #D5DCE6;
+    border-radius: 6px;
+    background-color: #FFFFFF;
+    color: #172033;
+    font-size: 13px;
+    cursor: pointer;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.filter-status:focus {
+    border-color: #2563EB;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+/* Dark Mode */
+
+html.dark-mode .search-input-wrapper input,
+html.dark-mode .filter-status {
+    background-color: #17263A;
+    color: #F1F5F9;
+    border-color: #334155;
+}
+
+html.dark-mode .search-input-wrapper input::placeholder {
+    color: #94A3B8;
+}
+
+html.dark-mode .search-input-wrapper input:focus,
+html.dark-mode .filter-status:focus {
+    border-color: #3B82F6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+html.dark-mode .filter-status option {
+    background-color: #17263A;
+    color: #F1F5F9;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+    .filter-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .search-input-wrapper {
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+    }
+
+    .filter-status {
+        width: 100%;
+    }
+
+    .filter-form > .btn {
+        align-self: flex-start;
+    }
+}
+
+@media (max-width: 380px) {
+    .search-input-wrapper {
+        gap: 6px;
+    }
+
+    .search-input-wrapper .btn {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+}
