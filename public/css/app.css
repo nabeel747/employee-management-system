@@ -1885,3 +1885,65 @@ html.dark-mode .filter-status option {
         padding-right: 10px;
     }
 }
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-inactive {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* ==========================================
+   EMPLOYEE FORM CARD - DARK MODE
+========================================== */
+
+html.dark-mode .page-content .card {
+    background: #1E293B !important;
+    border: 1px solid #334155 !important;
+    color: #E2E8F0;
+    box-shadow: none;
+}
+
+/* Form labels */
+html.dark-mode .page-content .card .form-group label {
+    color: #E2E8F0 !important;
+}
+
+/* Input fields and dropdowns */
+html.dark-mode .page-content .card input,
+html.dark-mode .page-content .card select,
+html.dark-mode .page-content .card textarea {
+    background: #17263A !important;
+    color: #F8FAFC !important;
+    border: 1px solid #475569 !important;
+}
+
+/* Dropdown options */
+html.dark-mode .page-content .card select option {
+    background: #17263A;
+    color: #F8FAFC;
+}
+
+/* Input focus */
+html.dark-mode .page-content .card input:focus,
+html.dark-mode .page-content .card select:focus,
+html.dark-mode .page-content .card textarea:focus {
+    border-color: #3B82F6 !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* File upload */
+html.dark-mode .page-content .card input[type="file"] {
+    color: #CBD5E1 !important;
+}

@@ -125,8 +125,11 @@
 
                     <td>{{ $employee->designation }}</td>
 
-                    <td>{{ ucfirst($employee->status) }}</td>
-
+<td>
+    <span class="status-badge {{ $employee->status === 'active' ? 'status-active' : 'status-inactive' }}">
+        {{ ucfirst($employee->status) }}
+    </span>
+</td>
                     <td>
                         {{-- Edit Button --}}
                         <a href="{{ route('employees.edit', $employee->id) }}"

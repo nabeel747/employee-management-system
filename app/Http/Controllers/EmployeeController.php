@@ -57,6 +57,7 @@ public function index(Request $request)
             'departments' => $departments
         ]);
     }
+    
 
     // Save a new employee
     public function store(Request $request)
@@ -82,7 +83,13 @@ public function index(Request $request)
         ->store('employees', 'public');
 }
 
-Employee::create($validated);
+$employee = Employee::create($validated);
+
+// Logs Information
+\Log::info('New employee created.', [
+    'employee_id' => $employee->id,
+    'employee_code' => $employee->employee_code,
+]);
 
         // Redirect to employee listing
         return redirect()
@@ -138,6 +145,14 @@ public function update(Request $request, $id)
 
     // Update employee information
     $employee->update($validated);
+    // Logs Information
+    $logData = [
+    'employee_id' => $employee->id,
+    'employee_code' => $employee->employee_code,
+    'department_id' => $employee->department_id,
+];
+
+\Log::info('Employee updated.', $logData);
 
     // Delete the old image after the update
     if (
@@ -156,18 +171,42 @@ public function update(Request $request, $id)
    
     
 // Delete an employee
+// Delete an employee
 public function destroy($id)
 {
-    // Find employee by ID
-    $employee = Employee::findOrFail($id);
+    try {
 
-    // Delete employee from MySQL
-    $employee->delete();
+        // Find employee by ID
+        $employee = Employee::findOrFail($id);
 
-    // Redirect with success message
-    return redirect()
-        ->route('employees.index')
-        ->with('success', 'Employee deleted successfully!');
+        // Delete employee from MySQL
+        $employee->delete();
+        
+        // Logs Information
+        $logData = [
+    'employee_id' => $employee->id,
+    'employee_code' => $employee->employee_code,
+    'department_id' => $employee->department_id,
+];
+
+\Log::info('Employee Deleted.', $logData);
+
+        // Redirect with success message
+        return redirect()
+            ->route('employees.index')
+            ->with('success', 'Employee deleted successfully!');
+
+    } catch (\Exception $e) {
+
+        // Record the technical error in Laravel logs
+        \Log::error('Employee deletion failed: ' . $e->getMessage());
+
+        // Show a friendly message to the user
+        return redirect()
+            ->route('employees.index')
+            ->with('error', 'Unable to delete employee. Please try again.');
+
+    }
 }
 
 public function show($id)

@@ -4,11 +4,7 @@
 @section('title', 'Add Department')
 
 @section('content')
-@if(session('error'))
-    <x-alert type="success">
-        {{ session('error') }}
-    </x-alert>
-@endif
+
 
     <div class="page-header">
         <div>
