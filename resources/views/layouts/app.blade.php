@@ -59,7 +59,7 @@
 
 
         {{-- Workspace Selector --}}
-
+{{-- 
         <div class="workspace-card">
 
             <div class="workspace-logo">
@@ -80,7 +80,7 @@
 
             <span class="workspace-arrow">⌄</span>
 
-        </div>
+        </div> --}}
 
 
         {{-- Main Navigation --}}
@@ -323,24 +323,26 @@
                 </div>
 
 
-                <div class="toolbar-actions">
+<div class="toolbar-actions">
 
-                    <button type="button" class="toolbar-button" disabled>
-                        ↓ Import
-                    </button>
+    {{-- Import Employees (we will implement this later) --}}
 
-                    <button type="button" class="toolbar-button" disabled>
-                        ↑ Export
-                    </button>
+      <a href="{{ route('employees.import') }}" class="toolbar-button">
+       ↓ Import
+    </a>
 
-                    <a
-                        href="{{ route('employees.create') }}"
-                        class="toolbar-button toolbar-primary"
-                    >
-                        + Add Employee
-                    </a>
 
-                </div>
+    {{-- Export Employees --}}
+    <a href="{{ route('employees.export') }}" class="toolbar-button">
+        ↑ Export
+    </a>
+
+    {{-- Add Employee --}}
+    <a href="{{ route('employees.create') }}" class="toolbar-button toolbar-primary">
+        + Add Employee
+    </a>
+
+</div>
 
             </div>
 

@@ -6,6 +6,7 @@ use App\Models\Employee;
 use App\Models\Department;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\DB;
 
 class EmployeeController extends Controller
 {
@@ -85,7 +86,14 @@ public function index(Request $request)
 
 $employee = Employee::create($validated);
 
-// Logs Information
+// Create initial employment history
+$employee->employmentHistories()->create([
+    'designation' => $employee->designation,
+    'department_id' => $employee->department_id,
+    'start_date' => $employee->joining_date,
+    'end_date' => null,
+]);
+
 \Log::info('New employee created.', [
     'employee_id' => $employee->id,
     'employee_code' => $employee->employee_code,
@@ -114,6 +122,7 @@ $employee = Employee::create($validated);
 
 // Update existing employee
 
+
 public function update(Request $request, $id)
 {
     // Find employee
@@ -134,39 +143,104 @@ public function update(Request $request, $id)
         'profile_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
     ]);
 
-    // Remember the existing image path
+    // Remember existing information
     $oldImage = $employee->profile_image;
+    $oldDesignation = $employee->designation;
+    $oldDepartmentId = $employee->department_id;
 
-    // Upload a new image if one was selected
+    // Check whether designation or department changed
+    $employmentChanged =
+        $oldDesignation !== $validated['designation'] ||
+        (int) $oldDepartmentId !== (int) $validated['department_id'];
+
+    // Upload new image if provided
+    $newImage = null;
+
     if ($request->hasFile('profile_image')) {
-        $validated['profile_image'] = $request->file('profile_image')
+        $newImage = $request->file('profile_image')
             ->store('employees', 'public');
+
+        $validated['profile_image'] = $newImage;
     }
 
-    // Update employee information
-    $employee->update($validated);
-    // Logs Information
-    $logData = [
-    'employee_id' => $employee->id,
-    'employee_code' => $employee->employee_code,
-    'department_id' => $employee->department_id,
-];
+    try {
+        DB::transaction(function () use (
+            $employee,
+            $validated,
+            $employmentChanged,
+            $oldDesignation,
+            $oldDepartmentId
+        ) {
+            if ($employmentChanged) {
+                $today = now()->toDateString();
 
-\Log::info('Employee updated.', $logData);
+                // Find the employee's current open history record
+                $currentHistory = $employee->employmentHistories()
+                    ->whereNull('end_date')
+                    ->latest('start_date')
+                    ->first();
 
-    // Delete the old image after the update
-    if (
-        $request->hasFile('profile_image') &&
-        $oldImage
-    ) {
-        Storage::disk('public')->delete($oldImage);
+                if ($currentHistory) {
+                    // Close the previous employment period
+                    $currentHistory->update([
+                        'end_date' => $today,
+                    ]);
+                } else {
+                    // Create previous history if no record exists
+                    $employee->employmentHistories()->create([
+                        'designation' => $oldDesignation,
+                        'department_id' => $oldDepartmentId,
+                        'start_date' => $employee->joining_date,
+                        'end_date' => $today,
+                    ]);
+                }
+            }
+
+            // Update employee information
+            $employee->update($validated);
+
+            if ($employmentChanged) {
+                // Create history for the new position
+                $employee->employmentHistories()->create([
+                    'designation' => $employee->designation,
+                    'department_id' => $employee->department_id,
+                    'start_date' => now()->toDateString(),
+                    'end_date' => null,
+                ]);
+            }
+        });
+
+        // Delete old image after successful database update
+        if ($request->hasFile('profile_image') && $oldImage) {
+            Storage::disk('public')->delete($oldImage);
+        }
+
+        // Log successful update
+        \Log::info('Employee updated.', [
+            'employee_id' => $employee->id,
+            'employee_code' => $employee->employee_code,
+            'department_id' => $employee->department_id,
+        ]);
+
+        return redirect()
+            ->route('employees.index')
+            ->with('success', 'Employee updated successfully!');
+
+    } catch (\Throwable $e) {
+        // Delete newly uploaded image if update fails
+        if ($newImage) {
+            Storage::disk('public')->delete($newImage);
+        }
+
+        \Log::error('Employee update failed: ' . $e->getMessage());
+
+        return redirect()
+            ->back()
+            ->withInput()
+            ->with('error', 'Unable to update employee. Please try again.');
     }
-
-    // Redirect with success message
-    return redirect()
-        ->route('employees.index')
-        ->with('success', 'Employee updated successfully!');
 }
+
 
    
     
@@ -208,6 +282,58 @@ public function destroy($id)
 
     }
 }
+
+
+// Export employees to CSV
+public function export()
+{
+    // Retrieve employees with their department information
+    $employees = Employee::with('department')
+        ->orderBy('id')
+        ->get();
+
+    // Download CSV file
+    return response()->streamDownload(function () use ($employees) {
+
+        $file = fopen('php://output', 'w');
+
+        // CSV column headings
+        fputcsv($file, [
+            'Employee Code',
+            'First Name',
+            'Last Name',
+            'Email',
+            'Phone',
+            'Gender',
+            'Designation',
+            'Department',
+            'Joining Date',
+            'Status',
+        ], ',', '"', '\\');
+
+        // Add employee records
+        foreach ($employees as $employee) {
+            fputcsv($file, [
+                $employee->employee_code,
+                $employee->first_name,
+                $employee->last_name,
+                $employee->email,
+                $employee->phone,
+                $employee->gender,
+                $employee->designation,
+                $employee->department?->name,
+                $employee->joining_date,
+                $employee->status,
+            ], ',', '"', '\\');
+        }
+
+        fclose($file);
+
+    }, 'employees.csv', [
+        'Content-Type' => 'text/csv',
+    ]);
+}
+
 
 public function show($id)
 {
