@@ -1947,3 +1947,138 @@ html.dark-mode .page-content .card textarea:focus {
 html.dark-mode .page-content .card input[type="file"] {
     color: #CBD5E1 !important;
 }
+
+
+/* ==========================================
+   USER PROFILE DROPDOWN
+========================================== */
+
+.profile-dropdown {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.profile-dropdown .user-avatar {
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+    flex-shrink: 0;
+}
+
+.profile-dropdown .user-avatar:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+}
+
+.profile-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 230px;
+    padding: 12px;
+    background: #FFFFFF;
+    border: 1px solid #E5E9F0;
+    border-radius: 9px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+    z-index: 1100;
+}
+
+.profile-dropdown:hover .profile-menu,
+.profile-dropdown:focus-within .profile-menu,
+.profile-menu.show {
+    display: block;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 7px 8px 10px;
+    min-width: 0;
+}
+
+.profile-info strong {
+    color: #172033;
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.profile-info small {
+    color: #7B8798;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.profile-divider {
+    height: 1px;
+    margin: 4px 0 7px;
+    background: #E8ECF2;
+}
+
+.profile-menu form {
+    margin: 0;
+}
+
+.profile-logout {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 8px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #DC2626;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+.profile-logout:hover,
+.profile-logout:focus-visible {
+    background: #FEF2F2;
+    outline: none;
+}
+
+/* Profile dropdown - dark mode */
+
+html.dark-mode .profile-menu {
+    background: #1E293B;
+    border-color: #334155;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+}
+
+html.dark-mode .profile-info strong {
+    color: #F8FAFC;
+}
+
+html.dark-mode .profile-info small {
+    color: #94A3B8;
+}
+
+html.dark-mode .profile-divider {
+    background: #334155;
+}
+
+html.dark-mode .profile-logout {
+    color: #F87171;
+}
+
+html.dark-mode .profile-logout:hover,
+html.dark-mode .profile-logout:focus-visible {
+    background: rgba(248, 113, 113, 0.12);
+}
+
+/* Keep the profile dropdown usable on narrow screens */
+
+@media (max-width: 480px) {
+    .profile-menu {
+        right: 0;
+        width: min(230px, calc(100vw - 24px));
+    }
+}

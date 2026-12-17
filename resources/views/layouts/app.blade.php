@@ -86,7 +86,7 @@
         {{-- Main Navigation --}}
 
         <div class="sidebar-label">
-            Main Menu
+            
         </div>
 
         <nav class="sidebar-nav">
@@ -138,6 +138,28 @@
                 <span>Departments</span>
 
             </a>
+
+
+{{-- Manage Users (Admin Only) --}}
+@if(auth()->user()->role === 'admin')
+
+    <a
+        href="{{ route('users.index') }}"
+        class="sidebar-link {{ request()->routeIs('users.*') ? 'active' : '' }}"
+    >
+
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7">
+            <circle cx="9" cy="8" r="3"/>
+            <path d="M3 20v-1a6 6 0 0 1 12 0v1z"/>
+            <path d="M17 5a3 3 0 0 1 0 6M19 15a5 5 0 0 1 2 4v1h-3"/>
+        </svg>
+
+        <span>Manage Users</span>
+
+    </a>
+
+@endif
+
 
 
             {{-- Future Features --}}
@@ -235,9 +257,25 @@
                     ☰
                 </button>
 
-                <div class="welcome-message">
-                    Good Morning, Administrator!
-                </div>
+
+<div class="welcome-message">
+
+    @php
+        $hour = now()->hour;
+
+        if ($hour >= 5 && $hour < 12) {
+            $greeting = 'Good Morning';
+        } elseif ($hour >= 12 && $hour < 17) {
+            $greeting = 'Good Afternoon';
+        } else {
+            $greeting = 'Good Evening';
+        }
+    @endphp
+
+    {{ $greeting }}, {{ auth()->user()->name }}!
+
+</div>
+
 
             </div>
 
@@ -277,25 +315,39 @@
 
 </div>
 
-                {{-- Notification --}}
 
-                <span class="topbar-icon" title="Notifications">
-                    ♧
-                </span>
-
-
-                {{-- Share --}}
-
-                <span class="topbar-icon" title="Share">
-                    ↗
-                </span>
 
 
                 {{-- Profile --}}
 
-                <div class="user-avatar" title="Administrator">
-                    A
-                </div>
+               <div class="profile-dropdown">
+
+    <button type="button" class="user-avatar" id="profile-toggle">
+        {{ strtoupper(substr(auth()->user()->name ?? 'U', 0, 2)) }}
+    </button>
+
+    <div class="profile-menu" id="profile-menu">
+
+        <div class="profile-info">
+            <strong>{{ auth()->user()->name }}</strong>
+            <small>{{ auth()->user()->email }}</small>
+        </div>
+
+        <div class="profile-divider"></div>
+
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+
+            <button type="submit" class="profile-logout">
+                <span>↪</span>
+                Logout
+            </button>
+        </form>
+
+    </div>
+
+</div>
+                
 
             </div>
 
@@ -445,6 +497,36 @@ themeToggle.addEventListener('click', function () {
     updateThemeButton();
 
 });
+
+
+
+document.addEventListener('DOMContentLoaded', function () {
+    const toggle = document.getElementById('profile-toggle');
+    const menu = document.getElementById('profile-menu');
+
+    if (!toggle || !menu) return;
+
+    // Toggle dropdown when avatar is clicked
+    toggle.addEventListener('click', function (event) {
+        event.stopPropagation();
+        menu.classList.toggle('show');
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function (event) {
+        if (!event.target.closest('.profile-dropdown')) {
+            menu.classList.remove('show');
+        }
+    });
+
+    // Close dropdown with Escape key
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            menu.classList.remove('show');
+        }
+    });
+});
+
 
 
 </script>
