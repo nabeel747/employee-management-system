@@ -7,6 +7,8 @@ use App\Models\Department;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\DB;
+use App\Http\Requests\StoreEmployeeRequest;
+use App\Http\Requests\UpdateEmployeeRequest;
 
 class EmployeeController extends Controller
 {
@@ -61,87 +63,47 @@ public function index(Request $request)
     
 
     // Save a new employee
-    public function store(Request $request)
-    {
-        // Validate submitted information
-        $validated = $request->validate([
-            'employee_code' => 'required|string|max:255|unique:employees,employee_code',
-            'first_name' => 'required|string|max:255',
-            'last_name' => 'required|string|max:255',
-            'email' => 'required|email|max:255|unique:employees,email',
-            'phone' => 'nullable|string|max:255',
-            'gender' => 'nullable|in:Male,Female,Other',
-            'designation' => 'required|string|max:255',
-            'department_id' => 'required|exists:departments,id',
-            'profile_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'joining_date' => 'required|date',
-            'status' => 'required|in:active,inactive',
-        ]);
+   public function store(StoreEmployeeRequest $request)
+{
+    // Get validated information
+    $validated = $request->validated();
 
-        // Save employee in MySQL
-        if ($request->hasFile('profile_image')) {
-    $validated['profile_image'] = $request->file('profile_image')
-        ->store('employees', 'public');
-}
-
-$employee = Employee::create($validated);
-
-// Create initial employment history
-$employee->employmentHistories()->create([
-    'designation' => $employee->designation,
-    'department_id' => $employee->department_id,
-    'start_date' => $employee->joining_date,
-    'end_date' => null,
-]);
-
-\Log::info('New employee created.', [
-    'employee_id' => $employee->id,
-    'employee_code' => $employee->employee_code,
-]);
-
-        // Redirect to employee listing
-        return redirect()
-            ->route('employees.index')
-            ->with('success', 'Employee created successfully!');
+    // Save employee in MySQL
+    if ($request->hasFile('profile_image')) {
+        $validated['profile_image'] = $request->file('profile_image')
+            ->store('employees', 'public');
     }
 
-    public function edit($id)
-{
-    // Find employee by ID
-    $employee = Employee::findOrFail($id);
+    $employee = Employee::create($validated);
 
-    // Get all departments
-    $departments = Department::all();
-
-    // Send data to Edit page
-    return view('employees.edit', [
-        'employee' => $employee,
-        'departments' => $departments
+    // Create initial employment history
+    $employee->employmentHistories()->create([
+        'designation' => $employee->designation,
+        'department_id' => $employee->department_id,
+        'start_date' => $employee->joining_date,
+        'end_date' => null,
     ]);
-}
 
+    \Log::info('New employee created.', [
+        'employee_id' => $employee->id,
+        'employee_code' => $employee->employee_code,
+    ]);
+
+    // Redirect to employee listing
+    return redirect()
+        ->route('employees.index')
+        ->with('success', 'Employee created successfully!');
+}
 // Update existing employee
 
 
-public function update(Request $request, $id)
+public function update(UpdateEmployeeRequest $request, $id)
 {
     // Find employee
     $employee = Employee::findOrFail($id);
 
     // Validate submitted information
-    $validated = $request->validate([
-        'employee_code' => 'required|string|max:255|unique:employees,employee_code,' . $employee->id,
-        'first_name' => 'required|string|max:255',
-        'last_name' => 'required|string|max:255',
-        'email' => 'required|email|max:255|unique:employees,email,' . $employee->id,
-        'phone' => 'nullable|string|max:255',
-        'gender' => 'nullable|in:Male,Female,Other',
-        'designation' => 'required|string|max:255',
-        'department_id' => 'required|exists:departments,id',
-        'joining_date' => 'required|date',
-        'status' => 'required|in:active,inactive',
-        'profile_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-    ]);
+    $validated = $request->validated();
 
     // Remember existing information
     $oldImage = $employee->profile_image;

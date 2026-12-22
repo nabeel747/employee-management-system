@@ -6,6 +6,7 @@ use App\Http\Controllers\EmployeeImportController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\SearchController;
 
 Route::middleware(['auth'])->group(function () {
 
@@ -95,7 +96,12 @@ Route::middleware(['role:admin'])->group(function () {
     Route::delete('/users/{id}', [UserController::class, 'destroy'])
     ->name('users.destroy');
 
+    Route::get('/search', [SearchController::class, 'index'])
+    ->name('search');
+
 });
+
+
 
 
 

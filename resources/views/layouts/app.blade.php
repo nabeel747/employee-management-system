@@ -58,31 +58,6 @@
         </div>
 
 
-        {{-- Workspace Selector --}}
-{{-- 
-        <div class="workspace-card">
-
-            <div class="workspace-logo">
-                ✦
-            </div>
-
-            <div class="workspace-info">
-
-                <div class="workspace-name">
-                    Company Workspace
-                </div>
-
-                <div class="workspace-caption">
-                    HR Management
-                </div>
-
-            </div>
-
-            <span class="workspace-arrow">⌄</span>
-
-        </div> --}}
-
-
         {{-- Main Navigation --}}
 
         <div class="sidebar-label">
@@ -208,25 +183,7 @@
 
         {{-- Sidebar Bottom --}}
 
-        <div class="sidebar-bottom">
 
-            <div class="sidebar-label">
-                Other
-            </div>
-
-            <div class="sidebar-link disabled">
-                <span class="nav-icon">⚙</span>
-                Settings
-                <span class="sidebar-soon">SOON</span>
-            </div>
-
-            <div class="sidebar-link disabled">
-                <span class="nav-icon">ⓘ</span>
-                Help Center
-                <span class="sidebar-soon">SOON</span>
-            </div>
-
-        </div>
 
     </aside>
 
@@ -296,9 +253,10 @@
 </button>
 
 
-                {{-- Search --}}
 
-<div class="topbar-search">
+{{-- Global Search --}}
+
+<form action="{{ route('search') }}" method="GET" class="topbar-search">
 
     <svg class="search-icon" viewBox="0 0 24 24"
          fill="none" stroke="currentColor"
@@ -309,11 +267,15 @@
 
     <input
         type="search"
-        placeholder="Search keywords..."
+        name="search"
+        placeholder="Search employees, departments..."
         aria-label="Search"
+        value="{{ request('search') }}"
+        required
     >
 
-</div>
+</form>
+
 
 
 

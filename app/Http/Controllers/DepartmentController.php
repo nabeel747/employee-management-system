@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Department;
+use App\Http\Requests\StoreDepartmentRequest;
+use App\Http\Requests\UpdateDepartmentRequest;
 
 class DepartmentController extends Controller
 {
@@ -36,13 +38,9 @@ class DepartmentController extends Controller
         return view('departments.create');
     }
 
-    public function store(Request $request)
+    public function store(StoreDepartmentRequest $request)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255|unique:departments,name',
-            'description' => 'nullable|string',
-            'status' => 'required|in:active,inactive',
-        ]);
+        $validated = $request->validated();
 
         Department::create($validated);
 
@@ -58,17 +56,13 @@ class DepartmentController extends Controller
     return view('departments.edit', compact('department'));
 }
 
-public function update(Request $request, $id)
+public function update(UpdateDepartmentRequest $request, $id)
     {
         // Find the department
         $department = Department::findOrFail($id);
 
         // Validate submitted data
-        $validated = $request->validate([
-            'name' => 'required|string|max:255|unique:departments,name,' . $id,
-            'description' => 'nullable|string',
-            'status' => 'required|in:active,inactive',
-        ]);
+        $validated = $request->validated();
 
         // Update department
         $department->update($validated);
