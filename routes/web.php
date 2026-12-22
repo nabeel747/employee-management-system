@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -48,7 +49,6 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/employees/{id}', [EmployeeController::class, 'show'])
         ->name('employees.show');
 
-
     // Department Routes
     Route::get('/departments', [DepartmentController::class, 'index'])
         ->name('departments.index');
@@ -68,42 +68,31 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('/departments/{id}', [DepartmentController::class, 'destroy'])
         ->name('departments.destroy');
 
-    
-// User Management — Admin only
-Route::middleware(['role:admin'])->group(function () {
+    // User Management — Admin only
+    Route::middleware(['role:admin'])->group(function () {
 
-    // Display users
-    Route::get('/users', [UserController::class, 'index'])
-        ->name('users.index');
+        Route::get('/users', [UserController::class, 'index'])
+            ->name('users.index');
 
-    // Display Add User form
-    Route::get('/users/create', [UserController::class, 'create'])
-        ->name('users.create');
+        Route::get('/users/create', [UserController::class, 'create'])
+            ->name('users.create');
 
-    // Save new user
-    Route::post('/users', [UserController::class, 'store'])
-        ->name('users.store');
+        Route::post('/users', [UserController::class, 'store'])
+            ->name('users.store');
 
-    // Display Edit User form
-    Route::get('/users/{id}/edit', [UserController::class, 'edit'])
-    ->name('users.edit');  
+        Route::get('/users/{id}/edit', [UserController::class, 'edit'])
+            ->name('users.edit');
 
-    // Update User form
-    Route::put('/users/{id}', [UserController::class, 'update'])
-    ->name('users.update');
+        Route::put('/users/{id}', [UserController::class, 'update'])
+            ->name('users.update');
 
-     // Delete User 
-    Route::delete('/users/{id}', [UserController::class, 'destroy'])
-    ->name('users.destroy');
+        Route::delete('/users/{id}', [UserController::class, 'destroy'])
+            ->name('users.destroy');
+    });
 
+    // Global Search — Admin and HR
     Route::get('/search', [SearchController::class, 'index'])
-    ->name('search');
-
-});
-
-
-
-
+        ->name('search');
 
     // Flash Message Demo
     Route::get('/flash-demo', function () {
