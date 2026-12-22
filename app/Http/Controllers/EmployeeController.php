@@ -96,7 +96,18 @@ public function index(Request $request)
 }
 // Update existing employee
 
+// Display the Edit Employee form
+public function edit($id)
+{
+    // Find employee by ID
+    $employee = Employee::findOrFail($id);
 
+    // Get departments for the dropdown
+    $departments = Department::orderBy('name')->get();
+
+    // Display the edit form
+    return view('employees.edit', compact('employee', 'departments'));
+}
 public function update(UpdateEmployeeRequest $request, $id)
 {
     // Find employee
