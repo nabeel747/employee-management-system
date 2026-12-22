@@ -8,14 +8,15 @@ A Laravel-based Employee Management System for managing employee records, depart
 
 The dashboard displays employee statistics, active and inactive employee distribution, department distribution, and recently added employees.
 
-![EMS Dashboard](public/storage/screenshot/dashboard.png)
+![EMS Dashboard](docs/screenshots/dashboard.png)
 
 
 ### Employee Management
 
 The employee list provides employee search, department and employment status filters, pagination, and actions to edit or delete employee records. It also includes CSV import and export options.
 
-![Employee List](public/storage/screenshot/employees-list.png)
+
+![EMS Dashboard](docs/screenshots/employees-list.png)
 
 ## Features
 
