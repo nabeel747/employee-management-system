@@ -8,7 +8,7 @@ A Laravel-based Employee Management System for managing employee records, depart
 
 The dashboard displays employee statistics, active and inactive employee distribution, department distribution, and recently added employees.
 
-![EMS Dashboard](docs/screenshots/dashboard.png)
+![EMS Dashboard](docs/screenshots/dash.png)
 
 
 ### Employee Management
