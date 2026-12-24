@@ -3,6 +3,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rules\Password;
 
 class UserController extends Controller
 {
@@ -23,7 +24,10 @@ class UserController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
-            'password' => 'required|string|min:8',
+            'password' => [
+    'required',
+    Password::min(8)->mixedCase()->numbers()->symbols(),
+],
             'role' => 'required|in:admin,hr',
         ]);
 
@@ -52,7 +56,10 @@ public function update(Request $request, $id)
         'name' => 'required|string|max:255',
         'email' => 'required|email|unique:users,email,' . $user->id,
         'role' => 'required|in:admin,hr',
-        'password' => 'nullable|string|min:8',
+        'password' => [
+    'nullable',
+    Password::min(8)->mixedCase()->numbers()->symbols(),
+],
     ]);
 
     // Prevent an admin from changing their own role to HR

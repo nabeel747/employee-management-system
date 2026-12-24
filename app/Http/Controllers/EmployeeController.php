@@ -257,6 +257,7 @@ public function destroy($id)
 }
 
 
+
 // Export employees to CSV
 public function export()
 {
@@ -265,8 +266,19 @@ public function export()
         ->orderBy('id')
         ->get();
 
+    // Protect CSV values from spreadsheet formula injection
+    $safeCsvValue = function ($value) {
+        $value = (string) ($value ?? '');
+
+        if (preg_match('/^[\s]*[=+\-@]/', $value)) {
+            return "'" . $value;
+        }
+
+        return $value;
+    };
+
     // Download CSV file
-    return response()->streamDownload(function () use ($employees) {
+    return response()->streamDownload(function () use ($employees, $safeCsvValue) {
 
         $file = fopen('php://output', 'w');
 
@@ -287,16 +299,16 @@ public function export()
         // Add employee records
         foreach ($employees as $employee) {
             fputcsv($file, [
-                $employee->employee_code,
-                $employee->first_name,
-                $employee->last_name,
-                $employee->email,
-                $employee->phone,
-                $employee->gender,
-                $employee->designation,
-                $employee->department?->name,
-                $employee->joining_date,
-                $employee->status,
+                $safeCsvValue($employee->employee_code),
+                $safeCsvValue($employee->first_name),
+                $safeCsvValue($employee->last_name),
+                $safeCsvValue($employee->email),
+                $safeCsvValue($employee->phone),
+                $safeCsvValue($employee->gender),
+                $safeCsvValue($employee->designation),
+                $safeCsvValue($employee->department?->name),
+                $safeCsvValue($employee->joining_date),
+                $safeCsvValue($employee->status),
             ], ',', '"', '\\');
         }
 
@@ -306,6 +318,7 @@ public function export()
         'Content-Type' => 'text/csv',
     ]);
 }
+
 
 
 public function show($id)
